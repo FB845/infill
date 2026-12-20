@@ -316,6 +316,7 @@ function renderTruth() {
 }
 
 function renderAll() {
+  document.body.dataset.view = view;
   renderList();
   document.getElementById("rail").style.display = view === "rail" ? "block" : "none";
   document.getElementById("truth").style.display = view === "truth" ? "block" : "none";

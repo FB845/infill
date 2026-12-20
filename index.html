@@ -242,7 +242,34 @@ main { position:relative; min-width:0; }
   .no-print { display:none !important; }
   a { color:inherit; text-decoration:none; }
 }
-@media (max-width:860px) { .app { grid-template-columns:1fr; grid-template-rows:auto 60vh; } aside { order:2; } #map { height:60vh; } .card { left:var(--space-4); width:auto; } .stats { grid-template-columns:repeat(2,1fr); } }
+/* Phone layout (Dec 2026): brand, view tabs and city on top, then the map, then the ranked list; secondary controls below. */
+@media (max-width:860px) {
+  .app { display:flex; flex-direction:column; height:auto; min-height:100vh; }
+  aside, .controls { display:contents; }
+  header.brand { order:1; padding:var(--space-4); background:var(--color-panel); }
+  .controls > .tabs { order:2; margin:var(--space-3) var(--space-4) 0; }
+  .controls > .field:has(#city) { order:3; margin:var(--space-3) var(--space-4) 0; }
+  main { order:4; margin-top:var(--space-3); border-top:1px solid var(--color-hairline); border-bottom:1px solid var(--color-hairline); }
+  #map { height:46vh; min-height:300px; }
+  .controls > .row-between { order:5; margin:var(--space-3) var(--space-4) 0; }
+  .count { order:6; padding:var(--space-3) var(--space-4); }
+  .list { order:7; overflow:visible; flex:none; background:var(--color-panel); }
+  .controls > .check { order:8; margin:var(--space-2) var(--space-4) 0; }
+  #checkForm { order:9; margin:var(--space-4) var(--space-4) 0; }
+  .controls > details.filters { order:10; margin:var(--space-4) var(--space-4) var(--space-6); }
+  .card { position:fixed; left:0; right:0; top:auto; bottom:0; width:auto; max-height:75vh; border-radius:12px 12px 0 0; z-index:1500; box-shadow:0 -8px 24px rgba(0,0,0,.18); }
+  .pane { position:static; min-height:60vh; }
+  body[data-view]:not([data-view="map"]) #map,
+  body[data-view]:not([data-view="map"]) .controls > .row-between,
+  body[data-view]:not([data-view="map"]) .count,
+  body[data-view]:not([data-view="map"]) .list,
+  body[data-view]:not([data-view="map"]) .controls > .check,
+  body[data-view]:not([data-view="map"]) #checkForm,
+  body[data-view]:not([data-view="map"]) .controls > details.filters { display:none; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+.labline { margin:var(--space-2) 0 0; font-size:13px; line-height:18px; color:var(--color-muted); }
+.labline a { color:var(--color-ink); border-bottom:1px solid var(--color-hairline); }
 </style>
 </head>
 <body>
@@ -255,6 +282,7 @@ main { position:relative; min-width:0; }
         <button type="button" id="hostedTag" class="tag screened" hidden style="margin-left:auto; cursor:pointer; border:0">Hosted demo · info</button>
       </div>
       <p class="tagline">Nonprofits find land by luck. Infill finds it on purpose.</p>
+      <p class="labline no-print">By Freddie Jiang at the Claude Impact Lab, Nov 7, 2026. <a href="https://lab.freddiejiang.one/">More from the lab</a></p>
     </header>
     <div class="controls">
       <div class="tabs" role="group" aria-label="View">
